@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Date · Kanav & Naina · Dec 11–12, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink2: #4a3b2a;
+    --gold: #b8892a;
+    --gold-light: #e8c97a;
+    --blush: #f5e6d8;
+    --cream: #fdf8f2;
+    --deep: #2d1f0e;
+    --border: rgba(184,137,42,0.25);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(232,201,122,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(245,230,216,0.5) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 80% 70%, rgba(184,137,42,0.1) 0%, transparent 50%),
+      var(--cream);
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    opacity: 0.35;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 24px; left: 24px; }
+  .corner-tr { top: 24px; right: 24px; transform: scaleX(-1); }
+  .corner-bl { bottom: 24px; left: 24px; transform: scaleY(-1); }
+  .corner-br { bottom: 24px; right: 24px; transform: scale(-1,-1); }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+  }
+
+  .announce-line {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .announce-line::before,
+  .announce-line::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-names {
+    font-family: var(--serif);
+    font-size: clamp(52px, 10vw, 84px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-names em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .amp-divider {
+    font-family: var(--serif);
+    font-size: clamp(32px, 6vw, 50px);
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+    display: block;
+    line-height: 1;
+    margin: 0.3rem 0;
+  }
+
+  .hero-date {
+    font-family: var(--serif);
+    font-size: clamp(15px, 2.5vw, 19px);
+    font-weight: 400;
+    color: var(--ink2);
+    letter-spacing: 0.08em;
+    margin-top: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-venue {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.85;
+    margin-bottom: 3rem;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cd-num {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1;
+    min-width: 64px;
+    text-align: center;
+    background: rgba(232,201,122,0.12);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 8px 6px;
+  }
+
+  .cd-sep {
+    font-family: var(--serif);
+    font-size: 30px;
+    color: var(--gold);
+    opacity: 0.5;
+    align-self: flex-start;
+    padding-top: 8px;
+    font-weight: 300;
+  }
+
+  .cd-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* Nav pills */
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    cursor: pointer;
+    border: 0.5px solid var(--border);
+    background: rgba(253,248,242,0.8);
+    border-radius: 40px;
+    padding: 9px 20px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink2);
+    font-family: var(--sans);
+    font-weight: 400;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+  }
+
+  .pill:hover {
+    background: var(--blush);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+
+  .pill.active {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: var(--gold-light);
+  }
+
+  /* Scroll hint */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bob 2s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .scroll-hint svg { opacity: 0.5; }
+
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── Panels ── */
+  .panels-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  .panel {
+    display: none;
+    animation: panelIn 0.35s ease forwards;
+  }
+
+  .panel.active { display: block; }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section heading */
+  .section-head {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-top: 1rem;
+  }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 300;
+    color: var(--deep);
+    font-style: italic;
+  }
+
+  /* ── DATE PANEL ── */
+  .date-hero {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    background: var(--deep);
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: var(--cream);
+  }
+
+  .date-day-block { text-align: center; }
+
+  .date-day-num {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .date-day-name {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(253,248,242,0.55);
+    margin-top: 4px;
+  }
+
+  .date-divider-mid {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--gold);
+    font-style: italic;
+    opacity: 0.6;
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  .date-month-year {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gold-light);
+    text-align: center;
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  .date-sub {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,248,242,0.45);
+    text-align: center;
+    grid-column: 1/-1;
+    margin-top: 0.5rem;
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 40px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .tl-day-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    margin-left: -40px;
+    padding-left: 40px;
+    padding-top: 1.5rem;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.75rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--gold);
+  }
+
+  .tl-time {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+
+  .tl-event {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  /* ── LOCATION PANEL ── */
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 560px) {
+    .location-grid { grid-template-columns: 1fr; }
+    .date-hero { grid-template-columns: 1fr 1fr; }
+    .date-month-year { grid-column: 1/-1; }
+  }
+
+  .loc-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .loc-card.full { grid-column: 1/-1; }
+
+  .loc-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .loc-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .loc-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--deep);
+    line-height: 1.4;
+  }
+
+  .loc-sub {
+    font-size: 12px;
+    color: var(--ink2);
+    margin-top: 4px;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .map-box {
+    background: linear-gradient(135deg, #e8d9c0 0%, #d4c4a8 100%);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .map-pin-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .map-box-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+
+  .map-box-addr {
+    font-size: 13px;
+    color: var(--ink2);
+    opacity: 0.8;
+  }
+
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1.25rem;
+    padding: 9px 20px;
+    background: var(--deep);
+    color: var(--gold-light);
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* ── COUPLE PANEL ── */
+  .story-box {
+    background: var(--deep);
+    border-radius: 12px;
+    padding: 3rem 2.5rem;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: var(--serif);
+    font-size: 200px;
+    color: var(--gold);
+    opacity: 0.08;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .story-text {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(253,248,242,0.9);
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+
+  .story-text strong {
+    color: var(--gold-light);
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .profiles-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 480px) { .profiles-row { grid-template-columns: 1fr; } }
+
+  .profile-card {
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    background: white;
+  }
+
+  .profile-initial {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+    margin: 0 auto 12px;
+  }
+
+  .profile-k { background: #f5e6d8; color: #8a5c2e; }
+  .profile-n { background: #e8e0f0; color: #5c3d80; }
+
+  .profile-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .profile-detail {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.65;
+    opacity: 0.85;
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .fact-card {
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    background: rgba(232,201,122,0.06);
+  }
+
+  .fact-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .fact-value {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--deep);
+    line-height: 1.4;
+  }
+
+  /* ── RSVP PANEL ── */
+  .rsvp-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .rsvp-note {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink2);
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus { border-color: var(--gold); }
+
+  .form-textarea { min-height: 80px; resize: vertical; }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--deep);
+    color: var(--gold-light);
+    border: none;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: opacity 0.2s;
+  }
+
+  .btn-submit:hover { opacity: 0.85; }
+
+  .rsvp-success {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .rsvp-success-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .rsvp-success-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--deep);
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .rsvp-success-text {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  /* ── Ornament divider ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem 0;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  .ornament span {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-text {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink2);
+    opacity: 0.6;
+  }
+
+  /* Entrance animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUpIn 0.8s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+  .fade-up:nth-child(5) { animation-delay: 0.7s; }
+  .fade-up:nth-child(6) { animation-delay: 0.85s; }
+  .fade-up:nth-child(7) { animation-delay: 1s; }
+
+  @keyframes fadeUpIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Dress code badge */
+  .dress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(184,137,42,0.1);
+    border: 0.5px solid var(--border);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: var(--ink2);
+    margin-top: 1.5rem;
+  }
+
+  .dress-badge strong { color: var(--deep); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <!-- Corner ornaments -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 110 L10 10 L110 10" stroke="#b8892a" stroke-width="1" fill="none"/>
+      <path d="M10 10 Q10 50 50 50 Q10 50 10 90" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.5"/>
+      <circle cx="10" cy="10" r="3" fill="#b8892a" opacity="0.7"/>
+      <path d="M30 10 Q20 20 10 30" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 10 Q30 30 10 50" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.3"/>
+      <path d="M10 110 C10 80 40 40 80 10" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.25"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 110 L10 10 L110 10" stroke="#b8892a" stroke-width="1" fill="none"/>
+      <circle cx="10" cy="10" r="3" fill="#b8892a" opacity="0.7"/>
+      <path d="M30 10 Q20 20 10 30" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 10 Q30 30 10 50" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 110 L10 10 L110 10" stroke="#b8892a" stroke-width="1" fill="none"/>
+      <circle cx="10" cy="10" r="3" fill="#b8892a" opacity="0.7"/>
+      <path d="M30 10 Q20 20 10 30" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 10 Q30 30 10 50" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 110 L10 10 L110 10" stroke="#b8892a" stroke-width="1" fill="none"/>
+      <circle cx="10" cy="10" r="3" fill="#b8892a" opacity="0.7"/>
+      <path d="M30 10 Q20 20 10 30" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 10 Q30 30 10 50" stroke="#b8892a" stroke-width="0.5" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="announce-line fade-up">Save the Date</div>
+
+    <h1 class="hero-names fade-up">
+      <em>Kanav</em> Bhatia
+      <span class="amp-divider">&amp;</span>
+      <em>Naina</em> Agarwal
+    </h1>
+
+    <p class="hero-date fade-up">11<sup>th</sup> &amp; 12<sup>th</sup> December, 2026</p>
+    <p class="hero-venue fade-up">New Delhi, India</p>
+
+    <div class="countdown fade-up" id="countdown">
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-d">—</div>
+        <div class="cd-label">Days</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-h">—</div>
+        <div class="cd-label">Hours</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-m">—</div>
+        <div class="cd-label">Mins</div>
+      </div>
+      <div class="cd-sep">·</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-s">—</div>
+        <div class="cd-label">Secs</div>
+      </div>
+    </div>
+
+    <div class="nav-pills fade-up">
+      <div class="pill" onclick="togglePanel('date')" id="pill-date">Program</div>
+      <div class="pill" onclick="togglePanel('location')" id="pill-location">Venue</div>
+      <div class="pill" onclick="togglePanel('couple')" id="pill-couple">Our Story</div>
+      <div class="pill" onclick="togglePanel('rsvp')" id="pill-rsvp">RSVP</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+      <path d="M8 0 L8 16 M2 10 L8 16 L14 10" stroke="#b8892a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ── PANELS ── -->
+<div class="panels-wrap">
+
+  <!-- DATE & PROGRAM -->
+  <div class="panel" id="panel-date">
+    <div class="section-head">
+      <div class="section-eyebrow">The Celebration</div>
+      <div class="section-title">Two days of joy</div>
+    </div>
+
+    <div class="date-hero">
+      <div class="date-day-block">
+        <div class="date-day-num">11</div>
+        <div class="date-day-name">Friday</div>
+      </div>
+      <div class="date-divider-mid">—</div>
+      <div class="date-day-block">
+        <div class="date-day-num">12</div>
+        <div class="date-day-name">Saturday</div>
+      </div>
+      <div class="date-month-year" style="grid-column:1/-1; margin-top:0.75rem;">December 2026</div>
+      <div class="date-sub">New Delhi · India</div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="timeline">
+      <div class="tl-day-label">Day 1 — Friday, 11 December</div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">04:00 PM</div>
+        <div class="tl-event">Mehendi Ceremony</div>
+        <div class="tl-desc">Afternoon filled with henna, music, and laughter at the garden lawn. Ladies' afternoon with dhol and classic Bollywood.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:00 PM</div>
+        <div class="tl-event">Sangeet Evening</div>
+        <div class="tl-desc">An evening of dance performances, family skits, and revelry celebrating Kanav and Naina's journey. Dinner follows.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">11:00 PM</div>
+        <div class="tl-event">Late-night celebration</div>
+        <div class="tl-desc">The after-party continues for those who never want the night to end.</div>
+      </div>
+    </div>
+
+    <div class="ornament"><span>✦</span></div>
+
+    <!-- Day 2 -->
+    <div class="timeline">
+      <div class="tl-day-label">Day 2 — Saturday, 12 December</div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:30 AM</div>
+        <div class="tl-event">Guest arrival & welcome rituals</div>
+        <div class="tl-desc">Morning chai, marigold garlands, and traditional welcome at the entrance. Family blessings and photographs.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:30 AM</div>
+        <div class="tl-event">The Wedding Ceremony</div>
+        <div class="tl-desc">Sacred Varmala, Saptapadi, and Pheras under the mandap. Kanav and Naina take their vows as family bears witness.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">01:30 PM</div>
+        <div class="tl-event">Wedding luncheon</div>
+        <div class="tl-desc">A grand feast — traditional fare and contemporary menus across curated stations. Followed by a family photo session.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:30 PM</div>
+        <div class="tl-event">Evening reception</div>
+        <div class="tl-desc">Formal reception — the newlyweds' first public appearance together. Toasts, first dance, live music.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:30 PM</div>
+        <div class="tl-event">Cake cutting & farewell dance floor</div>
+        <div class="tl-desc">Desserts, dancing until midnight, and a sparkler send-off for Mr and Mrs Bhatia.</div>
+      </div>
+    </div>
+
+    <div class="dress-badge">
+      <span>👗</span> Dress code: <strong>Traditional Indian Formal</strong>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div class="panel" id="panel-location">
+    <div class="section-head">
+      <div class="section-eyebrow">The Venue</div>
+      <div class="section-title">Where we gather</div>
+    </div>
+
+    <div class="map-box">
+      <span class="map-pin-icon">📍</span>
+      <div class="map-box-name">The Oberoi, New Delhi</div>
+      <div class="map-box-addr">Dr. Zakir Hussain Marg, New Delhi 110003</div>
+      <a class="map-link" href="https://maps.google.com/?q=The+Oberoi+New+Delhi" target="_blank">Open in Maps ↗</a>
+    </div>
+
+    <div class="location-grid">
+      <div class="loc-card">
+        <span class="loc-icon">🏛️</span>
+        <div class="loc-label">Venue</div>
+        <div class="loc-value">The Oberoi, New Delhi</div>
+        <div class="loc-sub">Grand Ballroom & Poolside Garden</div>
+      </div>
+      <div class="loc-card">
+        <span class="loc-icon">✈️</span>
+        <div class="loc-label">From airport</div>
+        <div class="loc-value">~25 min drive</div>
+        <div class="loc-sub">From IGI Airport via NH48</div>
+      </div>
+      <div class="loc-card">
+        <span class="loc-icon">🚇</span>
+        <div class="loc-label">Metro</div>
+        <div class="loc-value">Khan Market Station</div>
+        <div class="loc-sub">Violet Line · 7 min walk to venue</div>
+      </div>
+      <div class="loc-card">
+        <span class="loc-icon">🚗</span>
+        <div class="loc-label">Parking</div>
+        <div class="loc-value">Valet available</div>
+        <div class="loc-sub">Complimentary for wedding guests</div>
+      </div>
+      <div class="loc-card full">
+        <span class="loc-icon">🏨</span>
+        <div class="loc-label">Stay with us</div>
+        <div class="loc-value">Block rates at The Oberoi</div>
+        <div class="loc-sub">Special rates available for wedding guests. Use code <strong>KANAYNAINA26</strong> while booking. Limited rooms — reserve early!</div>
+      </div>
+      <div class="loc-card full">
+        <span class="loc-icon">📞</span>
+        <div class="loc-label">For queries</div>
+        <div class="loc-value">Wedding coordinator</div>
+        <div class="loc-sub">Reach the Bhatia family events team at <a href="mailto:wedding@example.com" style="color:var(--gold);">wedding@kanaynaina.com</a> · +91 98100 00000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUR STORY -->
+  <div class="panel" id="panel-couple">
+    <div class="section-head">
+      <div class="section-eyebrow">The couple</div>
+      <div class="section-title">A story written in fate</div>
+    </div>
+
+    <div class="story-box">
+      <p class="story-text">
+        They sat <strong>three rows apart</strong> for six years at Delhi Public School — close enough to share the same corridors, the same canteen, the same exam nerves — yet somehow never once introduced themselves. Kanav knew <em>of</em> her. Naina probably knew <em>of</em> him. And the universe, apparently patient, chose to wait.
+        <br><br>
+        It wasn't until the summer after graduation, at a friend's rooftop gathering in Hauz Khas, that someone finally said — <strong>"you two haven't met?"</strong> That conversation lasted four hours. The next one lasted six. Within a week, they were inseparable.
+        <br><br>
+        Sometimes the person who was always there is the last person you find. And sometimes, <strong>the best love stories begin with a very long prologue.</strong>
+      </p>
+    </div>
+
+    <div class="profiles-row">
+      <div class="profile-card">
+        <div class="profile-initial profile-k">K</div>
+        <div class="profile-name">Kanav Bhatia</div>
+        <div class="profile-detail">
+          Delhi-born and perpetually curious. Equal parts ambition and mischief, Kanav has a weakness for strong coffee, late-night debates, and pretending he doesn't care about cricket — until India plays.
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-initial profile-n">N</div>
+        <div class="profile-name">Naina Agarwal</div>
+        <div class="profile-detail">
+          Quietly brilliant, loudly kind. Naina has the rare gift of making everyone around her feel like the most important person in the room — a skill she deploys generously, especially on Kanav.
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-row">
+      <div class="fact-card">
+        <div class="fact-label">Same school</div>
+        <div class="fact-value">Delhi Public School · 6 years apart but together</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">First real meeting</div>
+        <div class="fact-value">Hauz Khas rooftop, Summer 2021 🌅</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Proposal</div>
+        <div class="fact-value">A quiet dinner, a ring, a yes 💍</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">What they agree on</div>
+        <div class="fact-value">Biryani over everything, always</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP -->
+  <div class="panel" id="panel-rsvp">
+    <div class="section-head">
+      <div class="section-eyebrow">Join us</div>
+      <div class="section-title">Kindly respond</div>
+    </div>
+
+    <div class="rsvp-wrap">
+      <p class="rsvp-note">
+        Please RSVP by <strong style="font-style:normal; color:var(--deep);">15 November 2026</strong>.<br>
+        We'd love to celebrate with you.
+      </p>
+
+      <div id="rsvp-form-area">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Your name</label>
+            <input type="text" class="form-input" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="you@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Will you attend?</label>
+          <select class="form-select">
+            <option>Yes, I'll be there! 🎉</option>
+            <option>Attending with a plus-one</option>
+            <option>Coming as a family</option>
+            <option>Maybe — I'll confirm soon</option>
+            <option>Sadly cannot make it</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Days attending</label>
+            <select class="form-select">
+              <option>Both days (Dec 11–12)</option>
+              <option>Day 1 only — Mehendi & Sangeet</option>
+              <option>Day 2 only — Wedding & Reception</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of guests</label>
+            <select class="form-select">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Meal preference</label>
+            <select class="form-select">
+              <option>Vegetarian</option>
+              <option>Non-vegetarian</option>
+              <option>Vegan</option>
+              <option>Jain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Accommodation needed?</label>
+            <select class="form-select">
+              <option>No, I'll arrange myself</option>
+              <option>Yes — please share hotel info</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">A note for Kanav & Naina</label>
+          <textarea class="form-textarea" placeholder="Share a wish, a memory, or just a little love…"></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitRSVP()">Send my RSVP</button>
+      </div>
+
+      <div class="rsvp-success" id="rsvp-success">
+        <span class="rsvp-success-icon">💌</span>
+        <div class="rsvp-success-title">See you in December!</div>
+        <div class="rsvp-success-text">
+          Kanav and Naina are so glad you're coming.<br>
+          A confirmation will be sent to your email shortly.<br><br>
+          <em style="color:var(--gold); font-family:var(--serif); font-size:16px;">With so much love — the Bhatia & Agarwal families.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panels-wrap -->
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="ornament" style="max-width:400px; margin:0 auto 1.5rem;"><span>✦</span></div>
+  <p class="footer-text">With love from the Bhatia &amp; Agarwal families · Formal invitation to follow</p>
+  <p class="footer-text" style="margin-top:6px; font-size:12px;">11–12 December 2026 · New Delhi, India</p>
+</footer>
+
+<script>
+  // Countdown
+  function tick() {
+    const target = new Date('2026-12-11T10:00:00+05:30');
+    const diff = target - new Date();
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = '<div style="font-family:var(--serif);font-size:22px;font-style:italic;color:var(--gold);">The celebration begins! 🎉</div>';
+      return;
+    }
+    document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cd-h').textContent = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById('cd-m').textContent = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-s').textContent = Math.floor((diff % 60000) / 1000);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Panel toggle
+  function togglePanel(id) {
+    const panels = ['date','location','couple','rsvp'];
+    const isActive = document.getElementById('panel-' + id).classList.contains('active');
+
+    panels.forEach(p => {
+      document.getElementById('panel-' + p).classList.remove('active');
+      document.getElementById('pill-' + p).classList.remove('active');
+    });
+
+    if (!isActive) {
+      const panel = document.getElementById('panel-' + id);
+      const pill = document.getElementById('pill-' + id);
+      panel.classList.add('active');
+      pill.classList.add('active');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+
+  // RSVP submit
+  function submitRSVP() {
+    document.getElementById('rsvp-form-area').style.display = 'none';
+    document.getElementById('rsvp-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
